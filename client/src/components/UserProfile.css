@@ -1,0 +1,36 @@
+.user-profile-page {
+  padding: 20px 0;
+  min-height: calc(100vh - 60px);
+}
+
+.user-profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.user-profile-header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.user-profile-header h1 {
+  margin-bottom: 10px;
+}
+
+.user-profile-header .btn {
+  margin-top: 20px;
+}
+
+.user-profile-details {
+  margin-top: 20px;
+}
+
+.user-profile-details h2 {
+  margin-bottom: 20px;
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  color: #dc3545;
+}

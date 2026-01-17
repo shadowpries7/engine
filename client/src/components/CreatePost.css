@@ -1,0 +1,42 @@
+.create-post-prompt {
+  cursor: pointer;
+}
+
+.create-post-btn {
+  width: 100%;
+  padding: 12px;
+  background: #f0f2f5;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  text-align: left;
+  color: #666;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.create-post-btn:hover {
+  background: #e4e6eb;
+}
+
+.create-post h3 {
+  margin-bottom: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

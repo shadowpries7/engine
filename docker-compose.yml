@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: pa-network-db
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: pa-network
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - pa-network
+
+  backend:
+    build: .
+    container_name: pa-network-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/pa-network
+      - JWT_SECRET=${JWT_SECRET:-default_jwt_secret_change_in_production}
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+    networks:
+      - pa-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  pa-network:
+    driver: bridge
